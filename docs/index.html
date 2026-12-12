@@ -7,7 +7,7 @@
   <meta name="description" content="送你一棵会发光的圣诞树，愿这个冬天，有灯可归。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="送你一棵会发光的圣诞树">
-  <meta property="og:description" content="礼盒开启，星尘亮起。点开看一段圣诞祝福。">
+  <meta property="og:description" content="礼盒开启，星尘亮起。点开就能看到圣诞祝福。">
   <meta property="og:url" content="https://2806322014.github.io/christmas-tree-python/">
   <meta property="og:image" content="https://2806322014.github.io/christmas-tree-python/christmas.jpg">
   <meta property="og:image:alt" content="星夜里发光的粉色圣诞树">
@@ -49,36 +49,17 @@
       overflow: hidden;
       border: 1px solid #654257;
       border-radius: clamp(.65rem, 2vw, 1.1rem);
-      background: #08060a;
+      background: #08060a url("christmas.jpg") center / contain no-repeat;
       box-shadow: 0 1.1rem 3.6rem #0a050cb3, 0 0 2.8rem #d881a522;
     }
 
-    video { display: block; width: 100%; height: 100%; }
-
-    button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-      min-width: 9rem;
-      min-height: 46px;
-      margin: 1.12rem auto 0;
-      padding: .6rem 1.15rem;
-      border: 0;
-      border-radius: 999px;
-      background: #f7c9d9;
-      color: #321827;
-      font: inherit;
-      font-weight: 650;
-      cursor: pointer;
+    .screen picture, .screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    button:hover { background: #ffdfeb; }
-    button:focus-visible, a:focus-visible { outline: 2px solid #f7c9d9; outline-offset: 4px; }
-    button[hidden], .fallback[hidden] { display: none; }
-
-    .fallback { margin: 1rem 0 0; font-size: .95rem; line-height: 1.6; }
-    .fallback a { color: #f7c9d9; text-underline-offset: .2em; }
+    .screen img { object-fit: contain; }
 
     .greeting {
       width: min(100%, 32rem);
@@ -97,14 +78,13 @@
   <main>
     <h1>送你一棵会发光的圣诞树</h1>
     <div class="screen">
-      <video id="animation" controls muted playsinline webkit-playsinline
-        preload="none" poster="christmas.jpg" aria-label="二十秒粉色粒子圣诞树动画">
-        <source src="christmas.mp4" type="video/mp4">
-        <a href="christmas.mp4">打开圣诞树动画</a>
-      </video>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="christmas.jpg">
+        <source type="image/webp" srcset="christmas.webp">
+        <img src="christmas.gif" width="384" height="216" fetchpriority="high"
+          alt="礼盒开启，粉色星尘聚成圣诞树，树顶的爱心亮起来">
+      </picture>
     </div>
-    <button id="play" type="button" hidden>播放动画</button>
-    <p class="fallback" id="fallback" hidden>可以点视频上的播放键，或<a href="christmas.mp4">直接打开视频</a>。</p>
     <p class="greeting">
       <strong>圣诞快乐！</strong>
       愿这个冬天，有灯可归，<br>
@@ -112,35 +92,5 @@
       把温柔留给今天，把好运带进新的一年。
     </p>
   </main>
-  <script>
-    const video = document.getElementById("animation");
-    const button = document.getElementById("play");
-    const fallback = document.getElementById("fallback");
-
-    function updateButton() {
-      button.textContent = video.ended ? "重播动画" : video.paused ?
-        (video.currentTime > 0 ? "继续播放" : "播放动画") : "暂停动画";
-    }
-
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      if (!video.paused && !video.ended) {
-        video.pause();
-        return;
-      }
-      if (video.ended) video.currentTime = 0;
-      try {
-        await video.play();
-        fallback.hidden = true;
-      } catch {
-        fallback.hidden = false;
-      }
-    });
-    for (const event of ["play", "pause", "ended"]) {
-      video.addEventListener(event, updateButton);
-    }
-    video.addEventListener("error", () => { fallback.hidden = false; });
-    video.querySelector("source").addEventListener("error", () => { fallback.hidden = false; });
-  </script>
 </body>
 </html>
